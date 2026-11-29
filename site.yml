@@ -38,16 +38,22 @@ translate:
   languages:
     de: {name: German, native: Deutsch}
     es: {name: Spanish, native: Español}
-    # Japanese, Korean: device only (PackScope has no catalog for them). Separate tables
-    # (strings_ja.h, strings_ko.h) drawn with the CJK font, so no ASCII rule. Asia build (PocketOBI 2.5).
-    ja: {name: Japanese, native: 日本語, firmware: strings_ja.h, packscope: false}
-    ko: {name: Korean, native: 한국어, firmware: strings_ko.h, packscope: false}
-    # Vietnamese: device only, a separate table drawn like DE/ES by the narrow Latin path (latin: true: width
+    # Every language below is in PackScope too (ja/ko/zh/zh_tw/vi since 1.1.0, pl 1.2.0, ru 1.3.0).
+    # Japanese, Korean, Chinese: separate tables drawn with the CJK font, so no width column. Asia build
+    # (PocketOBI 2.5; zh_tw 2.7). The two Chinese tables were written by native speakers (#29, #38).
+    ja: {name: Japanese, native: 日本語, firmware: strings_ja.h}
+    ko: {name: Korean, native: 한국어, firmware: strings_ko.h}
+    zh: {name: Simplified Chinese, native: 简体中文, firmware: strings_zh.h, by_native: true}
+    zh_tw: {name: Traditional Chinese, native: 繁體中文, firmware: strings_zh_tw.h, by_native: true}
+    # Vietnamese: a separate table drawn like DE/ES by the narrow Latin path (latin: true: width
     # rule, accents allowed, PocketOBI 2.8), written by a Vietnamese user (by_native: true), so not called a
     # first draft. Asia build (PocketOBI 2.5).
-    vi: {name: Vietnamese, native: Tiếng Việt, firmware: strings_vi.h, packscope: false, latin: true, by_native: true}
-    # Polish: device only (PackScope has no catalog), own table, narrow Latin path. Standard build (PocketOBI 2.8), #39.
-    pl: {name: Polish, native: Polski, firmware: strings_pl.h, packscope: false, latin: true}
+    vi: {name: Vietnamese, native: Tiếng Việt, firmware: strings_vi.h, latin: true, by_native: true}
+    # Polish: own table, narrow Latin path. Standard build (PocketOBI 2.8), #39.
+    pl: {name: Polish, native: Polski, firmware: strings_pl.h, latin: true}
+    # Russian: own table, narrow path with Cyrillic letters, so the same width rule (latin: true). Standard
+    # build (PocketOBI 2.9), #37; a second-language draft, not native, so it stays a first draft.
+    ru: {name: Russian, native: Русский, firmware: strings_ru.h, latin: true}
   # /translate/new/ ("add your language"): every language the published tools already speak (the review
   # list above is a subset), and requests already under way, so nobody starts one twice.
   shipped: [English, French, German, Spanish, Polish, Russian, Japanese, Korean, Vietnamese, Simplified Chinese, Traditional Chinese]

@@ -211,7 +211,7 @@ def main():
     emit('translate_hub.html', {'title': 'Help translate PocketOBI and PackScope', 'title_suffix': True,
                                 'description': f'Native {join(names, "and")} speakers: review the PocketOBI and PackScope translations and suggest fixes on GitHub.',
                                 'path': 'translate/', 'nav': 'translate'}, langs=langs,
-         lang_names=join(names, 'or'), lang_drafts=join(drafts, 'and'), lang_natives=join(natives, 'and') if natives else '')
+         lang_names=join(names, 'or'), lang_drafts=join(drafts, 'and'), lang_natives=join(natives, 'and') if natives else '', lang_natives_n=len(natives))
 
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(out, 'assets'))
     io.open(os.path.join(out, 'robots.txt'), 'w', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {site["base_url"]}/sitemap.xml\n')
