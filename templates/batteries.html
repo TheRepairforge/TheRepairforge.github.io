@@ -5,9 +5,14 @@
     <div class="wrap">
       <h1>Batteries</h1>
       <p class="lead">Pick the platform of your battery.</p>
-      <ul class="doc-links">
-{% for p in platforms %}        <li><a href="/{{ p.slug }}/"><span class="i i-right" aria-hidden="true"></span><span>{{ p.nav_label }}</span></a></li>
-{% endfor %}      </ul>
+      <div class="duo" style="margin-top:28px">
+{% for p in platforms %}        <div>
+          {{ p.hero.media }}
+          <h2 style="font-size:1.3rem;margin-top:16px"><a href="/{{ p.slug }}/">{{ p.nav_label }}</a></h2>
+          <p>{{ p.description }}</p>
+          <p class="muted">{{ p.trademark_short }}</p>
+        </div>
+{% endfor %}      </div>
     </div>
   </section>
 {% endblock %}

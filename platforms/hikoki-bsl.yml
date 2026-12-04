@@ -1,0 +1,116 @@
+# Platform entry (D40): presentation only. No thresholds, no restated wiring: link the README.
+# release = the EXACT tag that ships this platform (never "latest"); check_site.py verifies it is public.
+#
+# PENDING (D40 point 4): this file lives in the private root until PocketOBI-BSL has a public,
+# non-prerelease Release. On that day it MOVES to TheRepairforge.github.io/platforms/ (deleted
+# here, never copied). Steps: docs/site/pending/README.md. The release tag below is a placeholder
+# that fails check_site.py --online on purpose.
+#
+# No Open Battery Information credit on this entry: HiKOKI is a clean-room, non-OBI gamme (D27, D40 pt 2).
+# Validation scope, stated as of 2026-11-05 (L50); re-check against docs/platforms/hikoki/ on the
+# release day and change the "read" and "unlock" wording if the bench count moved.
+# 2026-11-26 (JP): public text gives no per-pack test counts, only "tested on about ten different batteries during
+# development, not exhaustive, we did our best"; the take does not change that sentence. The CYD ships (row 6).
+slug: hikoki-bsl
+maker: HiKOKI
+platform: MultiVolt 36 V / 18 V (BSL)
+nav_label: HiKOKI MultiVolt
+line:
+  repo: PocketOBI-BSL
+  release: v1.0.0
+boards:
+- esp32-c3
+- cyd
+title: Read and reset a HiKOKI MultiVolt battery, only when it is safe
+og_image: /assets/img/og-hikoki-bsl.jpg
+description: HiKOKI MultiVolt battery that will not charge? See what PocketOBI-BSL reads on a BSL battery, whether it can be saved, and the one lockout it can reset.
+hero:
+  h1: 'HiKOKI MultiVolt battery tester: read it, check it, reset it.'
+  lead: Battery refused by the charger? See what its management board remembers, whether the battery can be saved, and when a reset is worth trying.
+  cta:
+    label: Flash PocketOBI-BSL
+    href: /pocketobi/#flash-bsl
+  media: |-
+    <figure><img class="screen" src="/assets/img/screens/bsl-dashboard-locked.png" alt="PocketOBI-BSL dashboard on a locked MultiVolt battery: UNLOCK, false lockout" width="640" height="480" loading="lazy"></figure>
+sections:
+  read: |-
+    <div class="wrap split wide-text">
+          <div>
+            <h2>What it reads on a MultiVolt battery</h2>
+            <p>Press the battery's charge-level button, clip the reader on, and PocketOBI-BSL reads it in a few seconds. No PC, no charger. The button wakes the battery's management board; without it, the battery does not answer.</p>
+            <ul class="reads">
+              <li><strong>Cell voltages.</strong> A 36&nbsp;V MultiVolt battery is two banks of five cells. The battery reports the five cells of one bank individually and only the total of the other, so that is what the screen shows: five bars and one total, never invented numbers.</li>
+              <li><strong>Both temperatures</strong>, cell and board.</li>
+              <li><strong>Charge count</strong> and the <strong>error log</strong> the management board keeps, each entry named by its family.</li>
+              <li><strong>Usage</strong>: work time at 36&nbsp;V and at 18&nbsp;V, and how often it ran each tool (shown by tool ID).</li>
+              <li><strong>Lock state</strong>: whether the battery has locked itself out, and the fuse.</li>
+              <li><strong>Model and manufacturing date.</strong></li>
+            </ul>
+            <p>All of it ends in one verdict: <strong>HEALTHY</strong>, <strong>UNLOCK</strong> (a lockout the reset can try to clear), <strong>CHECK</strong> (something measured right now needs a second look, such as the two banks drifting apart; past events in the error log are listed, not held against the battery) or <strong>HARDWARE FIX</strong>. Each comes with the next thing to do.</p>
+            <p class="muted">Tested during development on BSL36A18, BSL36B18 (36&nbsp;V MultiVolt) and BSL1820M (18&nbsp;V) batteries. Other MultiVolt and 18&nbsp;V BSL batteries with a charge-level button should read the same way but are not tested yet. Older 18&nbsp;V batteries without the button cannot be woken by the reader and are not supported.</p>
+          </div>
+          <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/bsl-cells.png" alt="Cells and banks page: five cell voltages for one bank, the total of the other" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/bsl-faults-locked.png" alt="Faults page: verdict, what to do, and the error log by family" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/bsl-usage.png" alt="Usage page: charge count, work time, tools used" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Cells, Faults and Usage pages. Sample battery, real firmware screens.</p>
+        </div>
+  wiring: |-
+    <div class="wrap split wide-text">
+          <div>
+            <h2>The adapter</h2>
+            <p>PocketOBI-BSL runs on the same boards as PocketOBI: the ESP32-C3 carrier or a CYD. It talks to the battery over four wires: two that send, one that listens, and ground. Power comes from USB, never from the battery.</p>
+            <p><strong>The one trap:</strong> the listening line needs a 4.7&nbsp;k&Omega; pull-up, not the 470&nbsp;&Omega; of the Makita build. And the battery's power terminals are never connected.</p>
+            <ul class="doc-links">
+              <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#wiring"><span class="i i-out" aria-hidden="true"></span><span>Wiring, in the README</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
+            </ul>
+          </div>
+        </div>
+  unlock: |-
+    <div class="wrap">
+          <h2>Reset a MultiVolt lockout, only when it is safe</h2>
+          <p>When the verdict is UNLOCK, the Repair screen says how likely the reset is to help, and nothing is written before you confirm.</p>
+          <div class="do-dont">
+            <div>
+              <h3>What it does</h3>
+              <p>Sends the reset to the management board, wakes the battery and reads it again, up to four times. Then it shows the lock state before and after. If the lockout comes back, the battery is reported as a real fault and the reset is refused for the rest of the session.</p>
+              <div class="screen-pair" style="margin-top:20px"><figure><img class="screen" src="/assets/img/screens/bsl-confirm-reset.png" alt="Confirmation screen before the reset, rated: should clear" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/bsl-reset-cleared.png" alt="Result screen: locked before, OK after, verdict now HEALTHY" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Confirm, then the result read back from the battery.</p>
+            </div>
+            <div>
+              <h3>What it never does</h3>
+              <ul class="reads">
+                <li>It never touches the error log, the charge count or the usage history.</li>
+                <li>It never resets a battery with a real fault. On the lockouts tested on the bench it says the reset should clear it; on any other lockout it says the reset may clear it and may lock again, and lets you decide.</li>
+                <li>It doesn't pretend about over-charge. When the battery was over-charged, the reset is refused: it would not clear it.</li>
+                <li>It can't overrule the management board. A battery with a real fault locks itself again, and that is the correct outcome.</li>
+              </ul>
+            </div>
+          </div>
+          <h3 style="margin-top:48px">How far this is tested</h3>
+          <p>During development the reader and the reset were tested on about ten different MultiVolt and 18&nbsp;V batteries. That is not exhaustive, but we did our best. So the tool never promises: it rates the chance of a reset, and it re-reads the battery to show you what happened.</p>
+          <ul class="doc-links">
+            <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#the-lockout-reset"><span class="i i-out" aria-hidden="true"></span><span>The lockout reset, in the README</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
+          </ul>
+          <p style="margin-top:28px">Before you try it: <a href="/diagnose-repair/#safety">read the safety notes</a>.</p>
+        </div>
+  hardware: |-
+    <div class="wrap split">
+          <div>
+            <figure><img class="screen" src="/assets/img/screens/bsl-hardware-fix.png" alt="Dashboard: HARDWARE FIX, dead cell" width="640" height="480" loading="lazy"></figure>
+          </div>
+          <div>
+            <h2>When the verdict says hardware</h2>
+            <p>A reset can't fix a broken part. HARDWARE FIX comes with what the reader found: a dead cell group, a blown fuse, a failed temperature sensor, or a battery that was over-charged.</p>
+            <p>Some of these are a soldering job. A temperature sensor is a cheap part, and the screen says so. A dead cell group or an over-charge usually means the battery is done, and the screen says that too.</p>
+            <h3 style="margin-top:48px">Build one</h3>
+            <p>The reader runs on the PocketOBI carrier board in its HiKOKI population, or on a CYD. Both have a 3D-printable case.</p>
+            <ul class="doc-links">
+              <li><a href="https://www.printables.com/model/1940993"><span class="i i-out" aria-hidden="true"></span><span>Case for the carrier v2.1</span></a> <span class="where">Printables</span></li>
+              <li><a href="https://www.printables.com/model/1940994"><span class="i i-out" aria-hidden="true"></span><span>Case for the CYD</span></a> <span class="where">Printables</span></li>
+              <li><a href="https://www.pcbway.com/project/shareproject/PocketOBI_BSL_HiKOKI_MultiVolt_battery_diagnostic_tool_ESP32_C3_carrier_PCB_v_6c3b5b9e.html"><span class="i i-out" aria-hidden="true"></span><span>The carrier board, ready to order</span></a> <span class="where">PCBWay</span></li>
+              <li><a href="https://www.pcbway.com/project/shareproject/PocketOBI_BSL_enclosure_3D_printed_case_for_the_HiKOKI_MultiVolt_battery_diagn_69667283.html"><span class="i i-out" aria-hidden="true"></span><span>No printer? The carrier case, printed for you</span></a> <span class="where">PCBWay</span></li>
+              <li><a href="https://www.pcbway.com/project/shareproject/PocketOBI_BSL_enclosure_3D_printed_case_for_the_HiKOKI_MultiVolt_battery_diagn_4da6dc63.html"><span class="i i-out" aria-hidden="true"></span><span>No printer? The CYD case, printed for you</span></a> <span class="where">PCBWay</span></li>
+            </ul>
+          </div>
+        </div>
+credits:
+- |-
+  PocketOBI-BSL reads HiKOKI batteries with its own code, from protocol facts measured on real batteries on the bench. It shares no protocol code with the Makita line.
+trademark_short: HiKOKI and MultiVolt are trademarks of Koki Holdings Co., Ltd.
+trademark: HiKOKI and MultiVolt are trademarks of Koki Holdings Co., Ltd., named only to say which batteries this works with. Not affiliated with or endorsed by Koki Holdings.
