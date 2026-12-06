@@ -40,7 +40,7 @@ sections:
             <p>Press the battery's charge-level button, clip the reader on, and PocketOBI-BSL reads it in a few seconds. No PC, no charger. The button wakes the battery's management board; without it, the battery does not answer.</p>
             <ul class="reads">
               <li><strong>Cell voltages.</strong> A 36&nbsp;V MultiVolt battery is two banks of five cells. The battery reports the five cells of one bank individually and only the total of the other, so that is what the screen shows: five bars and one total, never invented numbers.</li>
-              <li><strong>Both temperatures</strong>, cell and board.</li>
+              <li><strong>Temperature</strong> of the battery.</li>
               <li><strong>Charge count</strong> and the <strong>error log</strong> the management board keeps, each entry named by its family.</li>
               <li><strong>Usage</strong>: work time at 36&nbsp;V and at 18&nbsp;V, and how often it ran each tool (shown by tool ID).</li>
               <li><strong>Lock state</strong>: whether the battery has locked itself out, and the fuse.</li>
@@ -60,6 +60,8 @@ sections:
             <ul class="doc-links">
               <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#wiring"><span class="i i-out" aria-hidden="true"></span><span>Wiring, in the README</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
             </ul>
+            <h3 id="flash" style="margin-top:32px">Flash it</h3>
+            <p>From the browser, nothing to install: plug the board in over USB and use the <a href="/pocketobi/#flash-bsl">PocketOBI-BSL web flasher</a> (Chrome or Edge on a computer).</p>
           </div>
         </div>
   unlock: |-
@@ -81,6 +83,22 @@ sections:
                 <li>It can't overrule the management board. A battery with a real fault locks itself again, and that is the correct outcome.</li>
               </ul>
             </div>
+          </div>
+          <h3 style="margin-top:48px">Four blinking batteries, four outcomes</h3>
+          <p>Same blinking on the charger, not the same battery. One was only locked: reset, and back in the tool two minutes later. One has a dead cell, and the reader refuses the reset. One shows which cell is dead before you open it. The last one works, but its two banks have drifted apart.</p>
+          <div class="split" style="margin-top:20px">
+            <a class="video" href="https://youtu.be/eqWX17eT-5o">
+              <span class="thumb"><img src="/assets/img/yt-eqWX17eT-5o.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+              <span class="title">My Makita battery tool now works on HiKOKI! Time to save some batteries</span>
+            </a>
+            <ol class="chapters">
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=35"><span class="ts">00:35</span>Reading a locked battery</a></li>
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=74"><span class="ts">01:14</span>The reset, from the Repair menu</a></li>
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=162"><span class="ts">02:42</span>Battery 2: dead cell, no reset</a></li>
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=345"><span class="ts">05:45</span>Battery 3: which cell is dead</a></li>
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=415"><span class="ts">06:55</span>Battery 4: works, banks out of balance</a></li>
+              <li><a href="https://youtu.be/eqWX17eT-5o?t=521"><span class="ts">08:41</span>How the tool decides</a></li>
+            </ol>
           </div>
           <h3 style="margin-top:48px">How far this is tested</h3>
           <p>During development the reader and the reset were tested on about ten different MultiVolt and 18&nbsp;V batteries. That is not exhaustive, but we did our best. So the tool never promises: it rates the chance of a reset, and it re-reads the battery to show you what happened.</p>
