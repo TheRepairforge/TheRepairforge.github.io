@@ -209,7 +209,9 @@ def main():
     drafts = [l['name'] for l in langs if not l['by_native']]
     natives = [l['name'] for l in langs if l['by_native']]
     emit('translate_hub.html', {'title': 'Help translate PocketOBI and PackScope', 'title_suffix': True,
-                                'description': f'Native {join(names, "and")} speakers: review the PocketOBI and PackScope translations and suggest fixes on GitHub.',
+                                'description': (f'Native {join(names, "and")} speakers: review the PocketOBI and PackScope translations and suggest fixes on GitHub.'
+                                                if len(names) <= 3 else
+                                                f'Native speakers of {len(names)} languages: review the PocketOBI and PackScope translations and suggest fixes on GitHub.'),
                                 'path': 'translate/', 'nav': 'translate'}, langs=langs,
          lang_names=join(names, 'or'), lang_drafts=join(drafts, 'and'), lang_natives=join(natives, 'and') if natives else '', lang_natives_n=len(natives))
 

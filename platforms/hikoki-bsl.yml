@@ -21,7 +21,7 @@ line:
 boards:
 - esp32-c3
 - cyd
-title: Read and reset a HiKOKI MultiVolt battery, only when it is safe
+title: 'HiKOKI MultiVolt battery reset tool: read it first'
 og_image: /assets/img/og-hikoki-bsl.jpg
 description: HiKOKI MultiVolt battery that will not charge? See what PocketOBI-BSL reads on a BSL battery, whether it can be saved, and the one lockout it can reset.
 hero:

@@ -13,7 +13,7 @@ boards:
 - es3c28p
 title: 'Makita LXT battery reset tool: unlock it safely'
 og_image: /assets/img/og-makita-lxt.jpg
-description: Makita LXT battery flashing red and green on the charger? A reset tool that reads the battery first, tells you whether it can be saved, and unlocks it only when the lock is a false one.
+description: Makita LXT battery flashing red and green on the charger? A reset tool that reads it first, says whether it can be saved, and unlocks only a false lock.
 hero:
   h1: 'Makita LXT battery reset tool and tester: read it, check it, unlock it.'
   lead: Charger flashing red and green? See what the battery remembers, whether it can be saved, and what the unlock fixes.
