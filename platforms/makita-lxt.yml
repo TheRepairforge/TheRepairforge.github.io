@@ -40,7 +40,7 @@ sections:
             <p>All of it ends in <a href="/diagnose-repair/#verdict">one verdict</a>, the same on the device, in the repair wizard and in PackScope.</p>
             <p><a href="https://youtu.be/8Qe2dTXrJ8g?t=91">The numbers nobody shows you</a> and <a href="https://youtu.be/8Qe2dTXrJ8g?t=128">the tool, screen by screen</a>, on video.</p>
           </div>
-          <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/po-battery-overview.png" alt="Overview page: pack voltage and the five cell voltages" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-health.png" alt="Health page: condition estimate, wear counters, temperatures" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-identity.png" alt="Identity page: model, serial number, capacity, dates, charge count" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Overview, Health and Identity pages. Sample battery, real firmware screens.</p>
+          <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/po-battery-overview.png" alt="PocketOBI overview page for a Makita LXT battery: pack voltage and the five cell voltages" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-health.png" alt="PocketOBI health page for a Makita LXT battery: condition estimate, wear counters, temperatures" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-identity.png" alt="PocketOBI identity page for a Makita LXT battery: model, serial number, capacity, dates, charge count" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Overview, Health and Identity pages. Sample battery, real firmware screens.</p>
         </div>
   wiring: |-
     <div class="wrap split wide-text">
@@ -63,7 +63,7 @@ sections:
             <div>
               <h3>What it does</h3>
               <p>Clears the charger-lock flag in the BMS memory, recalculates the checksums the charger and the BMS verify, writes the record back, and clears the internal error register. Then it reads the battery again and shows you the result.</p>
-              <div class="screen-pair" style="margin-top:20px"><figure><img class="screen" src="/assets/img/screens/po-confirm-unlock.png" alt="Confirmation screen before the write" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-unlock-result.png" alt="Result screen: before N34, after none, unlocked" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Confirm, then the result read back from the battery.</p>
+              <div class="screen-pair" style="margin-top:20px"><figure><img class="screen" src="/assets/img/screens/po-confirm-unlock.png" alt="PocketOBI confirmation screen before it writes the unlock to a Makita LXT battery" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-unlock-result.png" alt="PocketOBI result screen after unlocking a Makita LXT battery: lock N34 before, none after" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Confirm, then the result read back from the battery.</p>
             </div>
             <div>
               <h3>What it never does</h3>

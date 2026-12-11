@@ -4,7 +4,7 @@ title_suffix: false
 description: "Open tools to read Makita LXT and HiKOKI MultiVolt batteries, see whether a battery that won't charge can be saved, and clear false lockouts safely."
 og_image: /assets/img/og-home.jpg
 path: ""
-jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"Organization\", \"name\": \"The Repair Forge\", \"url\": \"https://therepairforge.github.io/\", \"logo\": \"https://therepairforge.github.io/assets/img/repairforge-light.png\", \"sameAs\": [\"https://www.youtube.com/@TheRepairForge\", \"https://github.com/TheRepairforge\"]}"
+jsonld: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://therepairforge.github.io/#org\", \"name\": \"The Repair Forge\", \"url\": \"https://therepairforge.github.io/\", \"logo\": \"https://therepairforge.github.io/assets/img/repairforge-light.png\", \"sameAs\": [\"https://www.youtube.com/@TheRepairForge\", \"https://github.com/TheRepairforge\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://therepairforge.github.io/#website\", \"name\": \"The Repair Forge\", \"url\": \"https://therepairforge.github.io/\", \"inLanguage\": \"en\", \"publisher\": {\"@id\": \"https://therepairforge.github.io/#org\"}}]}"
 ---
   <section class="hero">
     <div class="wrap">
@@ -47,6 +47,16 @@ jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"Organization\", \"n
           <p>The companion app for Windows, macOS and Linux. It reads through your PocketOBI, keeps a history of every battery and gives the same verdict.</p>
           <p><a href="/packscope/">Download PackScope</a></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="translate">
+    <div class="wrap">
+      <h2>Is the screen in your language?</h2>
+      <p>PocketOBI and PackScope speak several languages, and most of them were translated by us, not by native speakers. If you read one of them natively, look at every screen as it is today and suggest a better word: each fix opens a prefilled GitHub issue, is checked on the real screen before it ships, and is credited in the release notes if you want.</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-plain" href="/translate/">Help translate <span class="i i-right" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
