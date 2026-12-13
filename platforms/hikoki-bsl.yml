@@ -118,8 +118,21 @@ sections:
             <p>A reset can't fix a broken part. HARDWARE FIX comes with what the reader found: a dead cell group, a blown fuse, a failed temperature sensor, or a battery that was over-charged.</p>
             <p>Some of these are a soldering job. A temperature sensor is a cheap part, and the screen says so. A dead cell group or an over-charge usually means the battery is done, and the screen says that too.</p>
             <h3 id="build" style="margin-top:48px">Build one</h3>
-            <p>The reader runs on the PocketOBI carrier board in its HiKOKI population, on a spare Makita PocketOBI v1 board, or on a CYD. The build guide takes each path step by step, from bare board to first reading, with a check after every step and the parts list with shop links.</p>
+            <p>The reader runs on the PocketOBI carrier board in its HiKOKI population, on a spare Makita PocketOBI v1 board, or on a CYD. The build guide takes each path step by step, from bare board to first reading, with a check after every step and the parts list with shop links. The video shows both builds, rotary knob and CYD.</p>
+            <a class="video" href="https://youtu.be/fMwiSUdIvqA" style="margin-top:28px">
+              <span class="thumb"><img src="/assets/img/yt-fMwiSUdIvqA.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+              <span class="title">Locked HiKOKI battery? Build the tool that reads it and can unlock it!</span>
+            </a>
+            <ol class="chapters">
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=120"><span class="ts">02:00</span>Rotary knob version: parts</a></li>
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=158"><span class="ts">02:38</span>The PCB</a></li>
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=431"><span class="ts">07:11</span>Rotary knob version: build</a></li>
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=915"><span class="ts">15:15</span>Touchscreen (CYD) version: parts</a></li>
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=1055"><span class="ts">17:35</span>Touchscreen (CYD) version: build</a></li>
+              <li><a href="https://youtu.be/fMwiSUdIvqA?t=1306"><span class="ts">21:46</span>Flashing the firmware</a></li>
+            </ol>
             <ul class="doc-links">
+              <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/releases/latest/download/PocketOBI-BSL-build-guide.pdf"><span class="i i-out" aria-hidden="true"></span><span>The build guide, as a PDF to print</span></a> <span class="where">PocketOBI-BSL / Releases</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide</span></a> <span class="where">PocketOBI-BSL / docs/BUILD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#parts"><span class="i i-out" aria-hidden="true"></span><span>The parts list</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
               <li><a href="https://www.printables.com/model/1940993"><span class="i i-out" aria-hidden="true"></span><span>Case for the carrier v2.1</span></a> <span class="where">Printables</span></li>
