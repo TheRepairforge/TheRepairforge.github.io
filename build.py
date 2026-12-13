@@ -183,7 +183,7 @@ def main():
         with open(os.path.join(HERE, 'assets', 'img', 'translate', f'po-{code}-sheet.png'), 'rb') as f:
             sheet = struct.unpack('>II', f.read(24)[16:24])   # PNG IHDR: width, height
         l = {'code': code, 'name': meta['name'], 'native': meta['native'], 'n_fw': len(fw), 'n_ps': len(ps),
-             'cjk': cjk, 'by_native': meta.get('by_native', False), 'sheet_w': sheet[0], 'sheet_h': sheet[1]}
+             'cjk': cjk, 'by_native': meta.get('by_native', False), 'native_review': meta.get('native_review', False),'sheet_w': sheet[0], 'sheet_h': sheet[1]}
         langs.append(l)
         tools = 'PocketOBI and PackScope' if ps else 'PocketOBI'
         emit('translate_lang.html', {'title': f'Review the {meta["name"]} translation of {tools}', 'title_suffix': True,
@@ -206,14 +206,16 @@ def main():
     names = [l['name'] for l in langs]
     def join(w, last):
         return w[0] if len(w) == 1 else ', '.join(w[:-1]) + f' {last} ' + w[-1]
-    drafts = [l['name'] for l in langs if not l['by_native']]
+    drafts = [l['name'] for l in langs if not l['by_native'] and not l['native_review']]
+    reviewed = [l['name'] for l in langs if l['native_review'] and not l['by_native']]
     natives = [l['name'] for l in langs if l['by_native']]
     emit('translate_hub.html', {'title': 'Help translate PocketOBI and PackScope', 'title_suffix': True,
                                 'description': (f'Native {join(names, "and")} speakers: review the PocketOBI and PackScope translations and suggest fixes on GitHub.'
                                                 if len(names) <= 3 else
                                                 f'Native speakers of {len(names)} languages: review the PocketOBI and PackScope translations and suggest fixes on GitHub.'),
                                 'path': 'translate/', 'nav': 'translate'}, langs=langs,
-         lang_names=join(names, 'or'), lang_drafts=join(drafts, 'and'), lang_natives=join(natives, 'and') if natives else '', lang_natives_n=len(natives))
+         lang_names=join(names, 'or'), lang_drafts=join(drafts, 'and'), lang_natives=join(natives, 'and') if natives else '', lang_natives_n=len(natives),
+         lang_reviewed=join(reviewed, 'and') if reviewed else '')
 
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(out, 'assets'))
     io.open(os.path.join(out, 'robots.txt'), 'w', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {site["base_url"]}/sitemap.xml\n')
