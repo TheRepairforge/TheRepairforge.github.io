@@ -58,6 +58,7 @@ sections:
             <p>PocketOBI-BSL runs on the same boards as PocketOBI: the ESP32-C3 carrier or a CYD. It talks to the battery over four wires: two that send, one that listens, and ground. Power comes from USB, never from the battery.</p>
             <p><strong>The one trap:</strong> the listening line needs a 4.7&nbsp;k&Omega; pull-up, not the 470&nbsp;&Omega; of the Makita build. And the battery's power terminals are never connected.</p>
             <ul class="doc-links">
+              <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI-BSL / docs/BUILD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#wiring"><span class="i i-out" aria-hidden="true"></span><span>Wiring, in the README</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
             </ul>
             <h3 id="flash" style="margin-top:32px">Flash it</h3>
@@ -116,9 +117,11 @@ sections:
             <h2>When the verdict says hardware</h2>
             <p>A reset can't fix a broken part. HARDWARE FIX comes with what the reader found: a dead cell group, a blown fuse, a failed temperature sensor, or a battery that was over-charged.</p>
             <p>Some of these are a soldering job. A temperature sensor is a cheap part, and the screen says so. A dead cell group or an over-charge usually means the battery is done, and the screen says that too.</p>
-            <h3 style="margin-top:48px">Build one</h3>
-            <p>The reader runs on the PocketOBI carrier board in its HiKOKI population, or on a CYD. Both have a 3D-printable case.</p>
+            <h3 id="build" style="margin-top:48px">Build one</h3>
+            <p>The reader runs on the PocketOBI carrier board in its HiKOKI population, on a spare Makita PocketOBI v1 board, or on a CYD. The build guide takes each path step by step, from bare board to first reading, with a check after every step and the parts list with shop links.</p>
             <ul class="doc-links">
+              <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide</span></a> <span class="where">PocketOBI-BSL / docs/BUILD_GUIDE.md</span></li>
+              <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#parts"><span class="i i-out" aria-hidden="true"></span><span>The parts list</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
               <li><a href="https://www.printables.com/model/1940993"><span class="i i-out" aria-hidden="true"></span><span>Case for the carrier v2.1</span></a> <span class="where">Printables</span></li>
               <li><a href="https://www.printables.com/model/1940994"><span class="i i-out" aria-hidden="true"></span><span>Case for the CYD</span></a> <span class="where">Printables</span></li>
               <li><a href="https://www.pcbway.com/project/shareproject/PocketOBI_BSL_HiKOKI_MultiVolt_battery_diagnostic_tool_ESP32_C3_carrier_PCB_v_6c3b5b9e.html"><span class="i i-out" aria-hidden="true"></span><span>The carrier board, ready to order</span></a> <span class="where">PCBWay</span></li>
