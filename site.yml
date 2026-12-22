@@ -38,7 +38,7 @@ translate:
   languages:
     de: {name: German, native: Deutsch}
     es: {name: Spanish, native: Español}
-    # Every language below is in PackScope too (ja/ko/zh/zh_tw/vi since 1.1.0, pl 1.2.0, ru 1.3.0).
+    # Every language below is in PackScope too (ja/ko/zh/zh_tw/vi since 1.1.0, pl 1.2.0, ru 1.3.0, bg 2.1.0).
     # Japanese, Korean, Chinese: separate tables drawn with the CJK font, so no width column. Asia build
     # (PocketOBI 2.5; zh_tw 2.7). The two Chinese tables were written by native speakers (#29, #38).
     ja: {name: Japanese, native: 日本語, firmware: strings_ja.h}
@@ -54,9 +54,12 @@ translate:
     # Russian: own table, narrow path with Cyrillic letters, so the same width rule (latin: true). Standard
     # build (PocketOBI 2.9), #37; a second-language draft, not native, so it stays a first draft.
     ru: {name: Russian, native: Русский, firmware: strings_ru.h, latin: true}
+    # Bulgarian: same path as Russian. Standard build (PocketOBI 2.10), #46: the device table was written by a
+    # Bulgarian user, the PackScope-only text is ours, so by_native stays off.
+    bg: {name: Bulgarian, native: Български, firmware: strings_bg.h, latin: true}
   # /translate/new/ ("add your language"): every language the published tools already speak (the review
   # list above is a subset), and requests already under way, so nobody starts one twice.
-  shipped: [English, French, German, Spanish, Polish, Russian, Japanese, Korean, Vietnamese, Simplified Chinese, Traditional Chinese]
+  shipped: [English, French, German, Spanish, Polish, Russian, Bulgarian, Japanese, Korean, Vietnamese, Simplified Chinese, Traditional Chinese]
   in_progress: []
   sources:
     PocketOBI: {file: strings_i18n.h, kind: strtab}
