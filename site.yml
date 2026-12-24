@@ -57,7 +57,7 @@ translate:
     ru: {name: Russian, native: Русский, firmware: strings_ru.h, latin: true}
     # Bulgarian: same path as Russian. Standard build (PocketOBI 2.10), #46: the device table was written by a
     # Bulgarian user, the PackScope-only text is ours, so by_native stays off.
-    bg: {name: Bulgarian, native: Български, firmware: strings_bg.h, latin: true}
+    bg: {name: Bulgarian, native: Български, firmware: strings_bg.h, latin: true, native_review: true}
   # /translate/new/ ("add your language"): every language the published tools already speak (the review
   # list above is a subset), and requests already under way, so nobody starts one twice.
   shipped: [English, French, German, Spanish, Polish, Russian, Bulgarian, Japanese, Korean, Vietnamese, Simplified Chinese, Traditional Chinese]
