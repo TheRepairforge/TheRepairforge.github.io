@@ -49,6 +49,7 @@ sections:
             <p>PocketOBI talks to the battery through a Makita LXT adapter that clips onto it. Three wires: data, enable and ground. Power comes from USB, never from the battery.</p>
             <p><strong>The one trap:</strong> identify DATA and ENABLE by the ESP32 silkscreen, not by the adapter's connector numbering. Some adapters number their connector from the other end. And B+ is never connected.</p>
             <ul class="doc-links">
+              <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI#wiring"><span class="i i-out" aria-hidden="true"></span><span>Wiring, in the README</span></a> <span class="where">PocketOBI / README.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/CYD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>Wiring on a CYD</span></a> <span class="where">PocketOBI / docs / CYD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI#alternative-board-es3c28p-esp32-s3"><span class="i i-out" aria-hidden="true"></span><span>Wiring on an ES3C28P</span></a> <span class="where">PocketOBI / README.md</span></li>

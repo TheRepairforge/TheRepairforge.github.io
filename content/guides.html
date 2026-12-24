@@ -41,12 +41,14 @@ nav: guides
       </div>
       <div class="body">
         <h2>Build a PocketOBI</h2>
-        <p>The reference build: an ESP32-C3 SuperMini on the PocketOBI carrier board, a 2.4" screen with a rotary encoder, and a Makita LXT adapter.</p>
-        <p class="need"><b>You need:</b> the carrier PCB (Gerbers are ready to upload), the parts on the BOM, an LXT adapter, a soldering iron and a USB-C cable.</p>
+        <p>The reference build: an ESP32-C3 SuperMini on the PocketOBI carrier board, a 2.4" screen with a rotary encoder, and a Makita LXT adapter. The build guide takes it step by step, from bare board to first reading, with a check after every step.</p>
+        <p class="need"><b>You need:</b> the carrier PCB (Gerbers are ready to upload), the parts on the list, an LXT adapter, a soldering iron and a USB-C cable.</p>
         <p><strong>The one trap:</strong> identify DATA and ENABLE by the ESP32 silkscreen, not by the adapter's connector numbering. B+ is never connected.</p>
         <ul class="doc-links">
+          <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
+          <li><a href="https://github.com/TheRepairforge/PocketOBI/releases/download/v2.10.3/PocketOBI-Makita-Build-Guide.pdf"><span class="i i-out" aria-hidden="true"></span><span>The build guide, as a PDF to print</span></a> <span class="where">PocketOBI / Releases</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/hardware/README.md"><span class="i i-out" aria-hidden="true"></span><span>Order the PCB</span></a> <span class="where">PocketOBI / hardware / README.md</span></li>
-          <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/hardware/PocketOBI-HW-BOM.csv"><span class="i i-out" aria-hidden="true"></span><span>Parts list</span></a> <span class="where">hardware / PocketOBI-HW-BOM.csv</span></li>
+          <li><a href="https://github.com/TheRepairforge/PocketOBI#parts"><span class="i i-out" aria-hidden="true"></span><span>Parts list, with shop links</span></a> <span class="where">PocketOBI / README.md</span></li>
           <li><a href="/makita-lxt/#wiring"><span class="i i-right" aria-hidden="true"></span><span>Wire the Makita LXT adapter</span></a></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/HARDWARE.md"><span class="i i-out" aria-hidden="true"></span><span>Pinout and hardware notes</span></a> <span class="where">PocketOBI / HARDWARE.md</span></li>
           <li><a href="https://www.printables.com/model/1833871-pocketobi-makita-18v-lxt-battery-diagnostic-tool-c"><span class="i i-out" aria-hidden="true"></span><span>Print the case</span></a> <span class="where">Printables</span></li>
@@ -65,6 +67,7 @@ nav: guides
         <p>The "Cheap Yellow Display" runs the same firmware with a touch screen instead of the knob. Less soldering, but boards vary between batches. The ESP32-C3 build stays the reference.</p>
         <p class="need"><b>You need:</b> an ESP32-2432S028R (dual-USB, ST7789 revision), two 470&nbsp;Ω resistors, an LXT adapter.</p>
         <ul class="doc-links">
+          <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md#3-path-b-the-cyd"><span class="i i-out" aria-hidden="true"></span><span>The CYD path in the build guide</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/CYD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The step-by-step CYD guide</span></a> <span class="where">PocketOBI / docs / CYD_GUIDE.md</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/CYD_NOTES.md"><span class="i i-out" aria-hidden="true"></span><span>Which CYD to buy</span></a> <span class="where">PocketOBI / CYD_NOTES.md</span></li>
         </ul>
@@ -83,6 +86,7 @@ nav: guides
         <p class="need"><b>You need:</b> an ES3C28P, two 470&nbsp;&Omega; resistors, two 1.25&nbsp;mm socket leads and an LXT adapter.</p>
         <p><strong>The one trap:</strong> no single socket carries both the bus and 3.3&nbsp;V, so DATA and ENABLE come from Expand, 3.3&nbsp;V and ground from I2C. Leave the touch pins on I2C alone, and B+ is never connected.</p>
         <ul class="doc-links">
+          <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md#4-path-c-the-es3c28p"><span class="i i-out" aria-hidden="true"></span><span>The ES3C28P path in the build guide</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI#alternative-board-es3c28p-esp32-s3"><span class="i i-out" aria-hidden="true"></span><span>Wiring the ES3C28P</span></a> <span class="where">PocketOBI / README.md</span></li>
         </ul>
         <p class="next">Next: <a href="#flash">Put the firmware on it</a></p>
