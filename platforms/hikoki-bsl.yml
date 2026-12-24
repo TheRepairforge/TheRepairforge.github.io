@@ -17,7 +17,7 @@ platform: MultiVolt 36 V / 18 V (BSL)
 nav_label: HiKOKI MultiVolt
 line:
   repo: PocketOBI-BSL
-  release: v1.1.0
+  release: v1.2.0
 boards:
 - esp32-c3
 - cyd
