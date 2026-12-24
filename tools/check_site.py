@@ -8,7 +8,8 @@
 Offline: identical nav and footer on every page; no em-dash or en-dash in our copy (the strings
 quoted for translation review are product data and are skipped); every internal link and anchor
 resolves; every page has a title, a description, a canonical matching its path and an og:image;
-sitemap.xml lists exactly the indexable pages; every local image exists.
+sitemap.xml lists exactly the indexable pages; every local image exists; hreflang sets are
+reciprocal and match <html lang>; a page in another language links every platform page.
 Online: every github.com/<owner>/<repo>[/blob/main/<file>]#anchor points at a heading that exists
 on the default branch; every YouTube video is still public (oEmbed); every platform entry's
 release tag is a public, non-prerelease Release of its line (D40 point 4).
@@ -57,6 +58,30 @@ def check_fetched(P):
                     if not os.path.exists(os.path.join(os.path.dirname(f), part['path'])):
                         problems.append(f'{path}: missing part {part["path"]}')
     print(f'fetched: {n} flasher manifests checked')
+
+
+def check_languages(P, base, slugs):
+    """hreflang: a set names its own page under its own language and an x-default, and every page it
+    names is indexable and carries the same set. A non-English page links every /<slug>/."""
+    def alts(s):
+        return dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s))
+    for u, s in P.items():
+        m = re.search(r'<html lang="([^"]+)">', s)
+        lang, a = m.group(1) if m else '', alts(s)
+        if not lang:
+            problems.append(f'{u}: no <html lang>')
+        if a:
+            if a.get(lang) != base + u: problems.append(f'{u}: hreflang set does not name the page itself as {lang}')
+            if 'x-default' not in a: problems.append(f'{u}: hreflang set has no x-default')
+            for code, href in a.items():
+                t = P.get(href[len(base):]) if href.startswith(base) else None
+                if t is None: problems.append(f'{u}: hreflang {code} points at no page ({href})')
+                elif 'content="noindex"' in t or alts(t) != a: problems.append(f'{u}: hreflang {code} is not reciprocal ({href})')
+        if lang not in ('', 'en'):
+            if not a: problems.append(f'{u}: lang {lang} without an hreflang set')
+            body = re.search(r'<main>.*?</main>', s, re.S).group(0)
+            for slug in slugs:
+                if f'href="/{slug}/"' not in body: problems.append(f'{u}: does not link the platform page /{slug}/')
 
 
 def check_offline(P, base):
@@ -161,6 +186,8 @@ def main():
     site = yaml.safe_load(io.open(os.path.join(HERE, 'site.yml'), encoding='utf-8'))
     P = pages()
     check_offline(P, site['base_url'])
+    check_languages(P, site['base_url'], [yaml.safe_load(io.open(f, encoding='utf-8'))['slug']
+                                          for f in sorted(glob.glob(os.path.join(HERE, 'platforms', '*.yml')))])
     if args.online:
         check_online(P, site['github_owner'])
     if args.fetched:

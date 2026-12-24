@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,8 @@
 {% if page.description %}<meta name="description" content="{{ page.description }}">
 {% endif %}{% if page.noindex %}<meta name="robots" content="noindex">
 {% else %}<link rel="canonical" href="{{ site.base_url }}/{{ page.path }}">
-<meta property="og:type" content="website">
+{% for code, path in (page.alternates or {}).items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ site.base_url }}/{{ path }}">
+{% endfor %}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
@@ -26,7 +27,7 @@
 {% endif %}</head>
 <body>
 {% if site.draft %}<div class="draft-strip">Draft for review, not published.</div>
-{% endif %}<header class="site-header">
+{% endif %}<header class="site-header" lang="en">
   <div class="wrap">
     <a class="brand" href="/" aria-label="{{ site.name }}, home">
       <img class="logo-dark" src="/assets/img/repairforge-dark.png" alt="{{ site.name }}" width="883" height="355">
@@ -42,14 +43,14 @@
 {% block main %}{% endblock %}
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" lang="en">
   <div class="wrap">
     <div>
       <p>{{ site.footer.generic }} {% for p in platforms %}{{ p.trademark_short }} {% endfor %}{{ site.footer.disclaimer }}</p>
       <p>{{ site.footer.licences }}</p>
     </div>
     <ul>
-{% for l in site.footer.links %}      <li><a href="{{ l.href }}">{{ l.label }}</a></li>
+{% for l in site.footer.links %}      <li><a href="{{ l.href }}"{% if l.lang %} lang="{{ l.lang }}" hreflang="{{ l.lang }}"{% endif %}>{{ l.label }}</a></li>
 {% endfor %}    </ul>
   </div>
 </footer>

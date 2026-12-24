@@ -1,0 +1,195 @@
+---
+# The one Japanese page, not a translated site. It sums up the published platforms and links to
+# their (English) pages: no flasher, no threshold, no version, no test count here.
+# Update it when one of these changes: a platform or a board is added; the language sets of the
+# Asia builds; what the unlock or the reset does or refuses; the verdict words on the Japanese
+# screens (strings_ja.h of each firmware); a video, or the languages of its subtitles.
+# check_site.py fails if a platform page is not linked from here.
+# Anchors are frozen once linked: makita, hikoki, flash, videos, safety.
+title: "マキタ・HiKOKIのバッテリーが充電できない？ロックを診断・解除する自作ツール"
+title_suffix: true
+description: "点滅して充電できないマキタ18V LXT・HiKOKIマルチボルトのバッテリー。故障か誤ロックかを読み取って判定し、誤ロックなら解除を試せるオープンソースの自作ツールです。画面は日本語表示に対応。"
+og_image: /assets/img/og-home.jpg
+path: "ja/"
+lang: ja
+alternates: {en: "", ja: "ja/", x-default: ""}
+jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"マキタ・HiKOKIのバッテリーのロックを診断・解除する自作ツール\", \"url\": \"https://therepairforge.github.io/ja/\", \"inLanguage\": \"ja\", \"isPartOf\": {\"@id\": \"https://therepairforge.github.io/#website\"}, \"publisher\": {\"@id\": \"https://therepairforge.github.io/#org\"}}"
+---
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>充電できないバッテリー、捨てる前に診断。</h1>
+        <p class="lead">PocketOBIは、マキタ18V LXTとHiKOKIマルチボルトのバッテリーを読み取り、故障か誤ロックかを判定する自作ツールです。誤ロックと判定した場合は、解除も試せます。</p>
+        <p>ESP32と小さな画面だけで動き、パソコンは不要です。画面は日本語で表示できます。非商用利用は無料で、ソースコードも公開しています。</p>
+        <div class="actions btn-row">
+          <a class="btn btn-primary" href="#flash">書き込み手順を見る <span class="i i-right" aria-hidden="true"></span></a>
+          <a class="btn btn-plain" href="#videos">動画を見る</a>
+        </div>
+      </div>
+      <figure><img class="screen" src="/assets/img/screens/po-ja-launcher.png" alt="PocketOBIの日本語メニュー画面：バッテリー、修復、ツール、本器について" width="640" height="480"><figcaption>実際のファームウェアの日本語画面（サンプルデータ）</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap split wide-text">
+      <div>
+        <h2>充電できない＝寿命、とは限りません</h2>
+        <p>バッテリーの中には、セルを監視する基板（BMS）が入っています。BMSが異常を検知するとロックを記録し、充電器はそのバッテリーを受け付けなくなります。</p>
+        <p>本当に故障している場合もあります。一方で、長く放置して過放電になっただけなど、セルが無事でもロックが残ることがあります。これが誤ロック（実際には問題のないロック）です。充電器の点滅だけでは、どちらなのか分かりません。</p>
+        <p>PocketOBIはBMSの記録とセルの状態を読み取り、結果をひとつの判定で表示します。</p>
+        <p><strong>故障したバッテリーを直す道具ではありません。</strong>本当の故障があれば、解除してもBMSが再びロックします。それが正しい動作です。読み取りでは正常に見えても、充電を始めてから再びロックすることもあります。</p>
+      </div>
+      <img class="photo" src="/assets/img/p1-lxt-pack-open.jpg" alt="ケースを開けたマキタLXTバッテリー。セルホルダーの上にBMS基板がある" width="873" height="655" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="verdict">
+    <div class="wrap">
+      <h2>画面に出る判定</h2>
+      <div class="verdicts" role="list">
+        <div class="verdict" role="listitem">
+          <span class="label v-green"><span class="i i-check" aria-hidden="true"></span>正常</span>
+          <p>ロックも故障も見つかりません。修理は不要です。</p>
+        </div>
+        <div class="verdict" role="listitem">
+          <span class="label v-amber"><span class="i i-wrench" aria-hidden="true"></span>ロック解除</span>
+          <p>ロックされていますが、故障は見つかりません。解除を試せる状態です。</p>
+        </div>
+        <div class="verdict" role="listitem">
+          <span class="label v-orange"><span class="i i-warn" aria-hidden="true"></span><span>ハード修理の可能性<br>要確認</span></span>
+          <p>気になる点があり、まだ断定できません。画面の案内に従って、もう一度確認してください。上がマキタ、下がHiKOKIでの表示です。</p>
+        </div>
+        <div class="verdict" role="listitem">
+          <span class="label v-red"><span class="i i-x" aria-hidden="true"></span>ハード修理</span>
+          <p>セル不良やセンサー異常などの故障です。解除しても直りません。部品の修理か、リサイクルが必要です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="makita">
+    <div class="wrap split wide-text">
+      <div>
+        <h2>マキタ 18V LXT</h2>
+        <p>ファームウェアは<strong>PocketOBI</strong>です。バッテリーに差し込むと、数秒で読み取ります。</p>
+        <ul class="reads">
+          <li><strong>セル電圧</strong>：5つのセルブロックを個別に表示し、電圧の差も示します。</li>
+          <li><strong>温度</strong>：2つのセンサーの値を並べて表示します。</li>
+          <li><strong>使用履歴</strong>：充電回数、過放電と過負荷の記録。</li>
+          <li><strong>識別情報</strong>：型式、製造日、製造番号。</li>
+          <li><strong>ロック状態</strong>：充電保護ロックの有無。</li>
+        </ul>
+        <p>判定が「ロック解除」のときだけ、解除に進めます。確認画面で確定するまで、バッテリーには何も書き込みません。解除後は自動で読み直し、結果を表示します。故障コードや製造情報は消しません。</p>
+        <p class="muted">40Vmaxのバッテリーには対応していません。</p>
+        <ul class="doc-links">
+          <li><a href="/makita-lxt/"><span class="i i-right" aria-hidden="true"></span><span>マキタLXTの詳しい説明</span></a> <span class="where">英語</span></li>
+          <li><a href="/guides/#build"><span class="i i-right" aria-hidden="true"></span><span>作り方</span></a> <span class="where">英語</span></li>
+        </ul>
+        <p class="note" style="margin-top:28px">PocketOBIは、<a href="https://github.com/mnh-jansson/open-battery-information">Open Battery Information</a>（Martin Jansson、MITライセンス）が公開したマキタの通信プロトコル情報を利用しています。</p>
+      </div>
+      <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/po-ja-repair-lock.png" alt="修復画面：判定はロック解除。充電保護ロックあり、ロック型故障なし、サーミスタとセルは正常" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-ja-battery-overview.png" alt="バッテリー画面：判定は正常。パック電圧、内部温度、5つのセル電圧" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-ja-battery-health.png" alt="健全性画面：健全度の推定値、過放電と過負荷の回数、セル電圧と温度" width="640" height="480" loading="lazy"></figure></div>
+    </div>
+  </section>
+
+  <section class="section" id="hikoki">
+    <div class="wrap split wide-text">
+      <div>
+        <h2>HiKOKI（ハイコーキ）マルチボルト</h2>
+        <p>ファームウェアは<strong>PocketOBI-BSL</strong>です。バッテリーの残量表示ボタンを押してBMSを起こしてから、ツールを接続します。</p>
+        <ul class="reads">
+          <li><strong>セル電圧</strong>：36Vのバッテリーは、5セルのバンク2つで構成されています。バンクLは5セルを個別に、バンクHは合計だけを表示します。バッテリー自体がバンクHの合計しか出力しないためです。</li>
+          <li><strong>エラーログ、充電回数、使用状況</strong>：36Vと18Vでの稼働時間なども読み取ります。</li>
+          <li><strong>ロック状態</strong>と<strong>温度</strong>。</li>
+        </ul>
+        <p>リセットの前に「解除できる見込み」または「解除できる可能性」と表示し、確認画面で確定してから実行します。過充電になったバッテリーや、故障と判定したバッテリーはリセットしません。リセット後に再びロックした場合は、故障として表示します。</p>
+        <p class="muted">対象はマルチボルト（36V/18V）と、残量表示ボタンのある18Vバッテリーです。開発中に確認した型式はBSL36A18、BSL36B18、BSL1820Mです。それ以外は同じように読み取れる見込みですが、未確認です。ボタンのない古い18Vバッテリーには対応していません。</p>
+        <ul class="doc-links">
+          <li><a href="/hikoki-bsl/"><span class="i i-right" aria-hidden="true"></span><span>HiKOKIマルチボルトの詳しい説明</span></a> <span class="where">英語</span></li>
+          <li><a href="/hikoki-bsl/#build"><span class="i i-right" aria-hidden="true"></span><span>作り方</span></a> <span class="where">英語</span></li>
+        </ul>
+      </div>
+      <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/bsl-ja-dashboard-locked.png" alt="ダッシュボード画面：判定はロック解除、誤ロックの可能性" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/bsl-ja-cells.png" alt="セルとバンクの画面：バンクLの5セルの電圧と、バンクHの合計電圧" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/bsl-ja-hardware-fix.png" alt="ダッシュボード画面：判定はハード修理、セル不良" width="640" height="480" loading="lazy"></figure></div>
+    </div>
+  </section>
+
+  <section class="section" id="flash">
+    <div class="wrap">
+      <h2>ブラウザから書き込む</h2>
+      <p>完成品の販売はしていません。ESP32ボードを用意して、ブラウザからファームウェアを書き込みます。書き込みソフトのインストールは不要です（WindowsでCYDを使う場合は、CH340 USBドライバーが必要なことがあります）。日本語で表示するには、<strong>Asia（アジア版）</strong>を選んでください。</p>
+      <div class="checks">
+        <div>
+          <h3>ボードをパソコンにつなぐ</h3>
+          <p>ESP32-C3またはCYD（ESP32-2432S028R）を、データ通信対応のUSBケーブルで接続します。バッテリーは必ず外しておきます。</p>
+        </div>
+        <div>
+          <h3>書き込みページを開く</h3>
+          <p>パソコン版のChromeかEdgeで開いてください。スマートフォンでは書き込めません。</p>
+          <ul class="reads" style="margin:12px 0 0">
+            <li><strong>マキタ</strong>：<a href="/pocketobi/#flash">PocketOBIの書き込みページ</a>で、自分のボードの行にある「Install Asia」を押します。</li>
+            <li><strong>HiKOKI</strong>：<a href="/hikoki-bsl/#flash">PocketOBI-BSLの書き込み案内</a>から書き込みページへ進み、「Asia firmware」の行で自分のボードを選びます。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>ポートを選んで書き込む</h3>
+          <p>表示されたシリアルポートを選び、画面の案内に従います。更新のときは「Erase device」にチェックを入れないでください。言語とタッチ調整の設定が残ります。</p>
+        </div>
+        <div>
+          <h3>日本語に切り替える</h3>
+          <p>本体のメニューで「Tools」→「Settings」→「Language」と進み、日本語を選びます。</p>
+        </div>
+      </div>
+      <p>マキタ用とHiKOKI用では、ファームウェアも配線も異なります。接続する前に、<a href="/makita-lxt/#wiring">マキタの配線</a>または<a href="/hikoki-bsl/#wiring">HiKOKIの配線</a>を確認してください（英語）。</p>
+      <p class="note">ES3C28Pボードにはアジア版がありません。CYDの表示が左右反転する場合などは、<a href="/pocketobi/#flash">書き込みページ</a>の「If it doesn't go as planned」をご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <div class="wrap">
+      <h2>動画で見る</h2>
+      <p>元の音声は英語です。HiKOKIの2本には日本語字幕があります。字幕をオンにしてご覧ください。</p>
+      <div class="split" style="margin-top:32px">
+        <a class="video" href="https://youtu.be/eqWX17eT-5o">
+          <span class="thumb"><img src="/assets/img/yt-eqWX17eT-5o.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">HiKOKI：同じ点滅、4本のバッテリーを診断</span>
+          <span class="what">日本語字幕あり。リセットで復帰する1本と、リセットしてはいけないバッテリーの違い。</span>
+        </a>
+        <a class="video" href="https://youtu.be/fMwiSUdIvqA">
+          <span class="thumb"><img src="/assets/img/yt-fMwiSUdIvqA.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">HiKOKI：読み取りツールの製作ガイド</span>
+          <span class="what">日本語字幕あり。ロータリーノブ版とタッチスクリーン（CYD）版の組み立てから書き込みまで。</span>
+        </a>
+        <a class="video" href="https://youtu.be/57KsQQ7-Qd0">
+          <span class="thumb"><img src="/assets/img/yt-57KsQQ7-Qd0.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">マキタ：ロックされた3本のバッテリーを検証</span>
+          <span class="what">正常なバッテリーがロックされる理由と、解除した結果。</span>
+        </a>
+        <a class="video" href="https://youtu.be/8Qe2dTXrJ8g">
+          <span class="thumb"><img src="/assets/img/yt-8Qe2dTXrJ8g.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">マキタ：PocketOBIの画面紹介と製作</span>
+          <span class="what">各画面の説明と、部品、基板、組み立て、書き込み。</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section safety" id="safety">
+    <div class="wrap">
+      <h2>使う前に必ずお読みください</h2>
+      <p>リチウムイオンバッテリーは、扱いを誤ると発火するおそれがあります。</p>
+      <ul>
+        <li><strong>バッテリーの電源端子をESP32につながないでください。</strong>マキタのB+、HiKOKIのC+と＋です。ツールの電源はUSBから取ります。</li>
+        <li><strong>解除してよいのは、セルが健全なバッテリーだけです。</strong>不良セルや電圧の低いセルがあるバッテリーを、解除して再使用しないでください。火災の原因になります。</li>
+        <li><strong>解除後の最初の充電は、目を離さないでください。</strong>不燃性の台の上に置いて充電してください。読み取りで正常でも、充電中に再びロックすることがあります。</li>
+        <li><strong>使えないバッテリーは、一般ごみに出さないでください。</strong>自治体や販売店の案内に従って、リサイクルに出してください。</li>
+        <li><strong>無保証です。</strong>個人の趣味のプロジェクトであり、使用は自己責任でお願いします。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="feedback">
+    <div class="wrap">
+      <h2>日本語の間違いを見つけたら</h2>
+      <p>このページは機械翻訳をもとに作成し、日本語を母語とする人の確認はまだ受けていません。不自然な表現や誤りは、<a href="https://github.com/TheRepairforge/TheRepairforge.github.io/issues">GitHub</a>でお知らせください。ツールの画面の日本語は、<a href="/translate/ja/">翻訳の確認ページ</a>（英語）から提案できます。</p>
+      <p class="note" style="margin-top:28px">Makita、マキタ、LXTは株式会社マキタの商標です。HiKOKI、マルチボルトは工機ホールディングス株式会社の商標です。対応するバッテリーを示す目的でのみ使用しています。本プロジェクトは両社とは無関係で、承認も受けていません。</p>
+    </div>
+  </section>

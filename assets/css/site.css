@@ -90,6 +90,19 @@ p { margin: 0 0 1em; max-width: 65ch; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 @media (max-width: 767px) { :root { --gutter: 16px; } }
 
+/* Japanese page: system Japanese fonts behind Archivo, looser lines, and measures counted for
+   full-width characters (one of them is about 2ch) */
+main:lang(ja) {
+  --sans: "Archivo", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, "Yu Gothic", system-ui, sans-serif;
+  font-family: var(--sans); line-height: 1.8; word-break: auto-phrase;
+}
+main:lang(ja) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
+main:lang(ja) h1 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); max-width: 26ch; }
+main:lang(ja) h2 { font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem); max-width: 44ch; }
+main:lang(ja) :is(p, .reads, .checks, .safety ul) { max-width: 76ch; }
+main:lang(ja) .lead { max-width: 60ch; }
+main:lang(ja) .verdict .label { font-family: var(--sans); }   /* no Japanese in the mono font */
+
 /* draft strip: functional, removed before publishing */
 .draft-strip {
   background: var(--panel2);

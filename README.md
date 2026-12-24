@@ -20,7 +20,7 @@ an earlier online build.
 
 | Path | What |
 |---|---|
-| `content/*.html` | one page each: front matter (title, description, path) + the page body |
+| `content/*.html` | one page each: front matter (title, description, path; for a page in another language `lang` and `alternates`, the same hreflang set on both pages of the pair) + the page body |
 | `platforms/<slug>.yml` | one battery platform each, rendered by `templates/platform.html` |
 | `templates/` | page layout; contains no platform name, platform content is data |
 | `site.yml` | navigation, footer, translation review languages, `draft` switch |
@@ -40,6 +40,9 @@ tag that ships it; `check_site.py --online` refuses the deploy if that tag is no
 Release. The navigation, the footer and the flasher pick it up from that file. Platform URLs and
 their section anchors (`#read`, `#wiring`, `#unlock`, `#hardware`, `#videos`) never change once
 published: a rename gets a redirect page, never a deletion.
+
+The Japanese page (`content/ja.html`) sums up every platform, so a new one gets its section there
+too: `check_site.py` fails until that page links the new platform.
 
 ## Licence
 
