@@ -128,6 +128,11 @@ jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication
           <span class="muted">or</span>
           <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-asia/manifest.json"><button slot="activate" class="link-btn">CYD</button><span slot="unsupported">CYD</span><span slot="not-allowed">CYD</span></esp-web-install-button>.
           The other builds carry English, French, German, Spanish, Polish, Russian and Bulgarian.</p>
+        <p class="note">CYD with a mirrored image (text reads right to left, the title bar looks olive green)? That board has an ILI9341 screen: install
+          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-ili9341/manifest.json"><button slot="activate" class="link-btn">the ILI9341 build</button><span slot="unsupported">the <code>cyd-ili9341</code> file from the release</span><span slot="not-allowed">the <code>cyd-ili9341</code> file from the release</span></esp-web-install-button>
+          instead (Japanese, Korean, Chinese or Vietnamese:
+          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-ili9341-asia/manifest.json"><button slot="activate" class="link-btn">the ILI9341 Asia build</button><span slot="unsupported">the <code>cyd-ili9341-asia</code> file from the release</span><span slot="not-allowed">the <code>cyd-ili9341-asia</code> file from the release</span></esp-web-install-button>),
+          then run Settings &gt; Calibrate touch once.</p>
         <p class="note">Anywhere else, download the firmware from the <a href="https://github.com/TheRepairforge/PocketOBI-BSL/releases/latest">latest release</a> and flash it with esptool. Firmware licensed <a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>.</p>
       </div>
 
