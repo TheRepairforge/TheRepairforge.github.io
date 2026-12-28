@@ -102,7 +102,7 @@ def check_offline(P, base):
         can = re.search(r'<link rel="canonical" href="([^"]+)">', s)
         if not can or can.group(1) != base + u: problems.append(f'{u}: canonical missing or not {base + u}')
         if 'property="og:image"' not in s: problems.append(f'{u}: no og:image')
-        for h in re.findall(r'(?:href|src)="(/[^"#?]*)(?:#([^"]*))?"', s):
+        for h in re.findall(r'(?:href|src)="(/[^"#?]*)(?:[?][^"#]*)?(?:#([^"]*))?"', s):
             path, frag = h
             if path.startswith(FETCHED):
                 continue   # checked by --fetched, once the deploy has copied them in

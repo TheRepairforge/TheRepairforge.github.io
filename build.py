@@ -11,7 +11,7 @@ per platforms/<slug>.yml through templates/platform.html, the /batteries/ index 
 two platforms, and the /translate/ pages built from the PUBLISHED string tables of the tool repos.
 Nothing in this file or in templates/ names a platform: platform content is data (D40).
 """
-import argparse, csv, io, json, os, re, shutil, struct, sys, urllib.parse, urllib.request
+import argparse, csv, hashlib, io, json, os, re, shutil, struct, sys, urllib.parse, urllib.request
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
@@ -137,6 +137,10 @@ def main():
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     built = []
+
+    # In the stylesheet's address, so a new page never shows with the old styles from a browser cache.
+    with open(os.path.join(HERE, 'assets', 'css', 'site.css'), 'rb') as f:
+        env.globals['css_version'] = hashlib.sha256(f.read()).hexdigest()[:8]
 
     def emit(template, page, **ctx):
         html = env.get_template(template).render(site=site, nav=nav, platforms=platforms, page=page, **ctx)
