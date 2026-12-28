@@ -118,13 +118,21 @@ main:lang(ja) .verdict .label { font-family: var(--sans); }   /* no Japanese in 
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
 .brand img { height: 36px; width: auto; }
-.nav { display: flex; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; }
+.nav { display: flex; margin-left: auto; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; }
 .nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-bottom-color: var(--line2); }
 .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+.lang-switch { display: flex; flex: none; border: 1px solid var(--line2); border-radius: var(--radius); overflow: hidden; }
+.lang-switch a { display: flex; align-items: center; gap: 6px; padding: 5px 9px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.85rem; }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a[aria-current] { color: var(--text); background: var(--line); }
+.lang-switch a:focus-visible { outline-offset: -2px; }
+.lang-switch img { width: 21px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line2); }
 @media (max-width: 767px) {
   .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; padding-bottom: 12px; }
-  .nav { justify-content: flex-start; gap: 4px 16px; }
+  .nav { margin-left: 0; justify-content: flex-start; gap: 4px 16px; }
+  .site-header .wrap { position: relative; }
+  .lang-switch { position: absolute; top: 16px; right: var(--gutter); }
 }
 
 /* logos: one variant per theme */

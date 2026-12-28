@@ -20,6 +20,12 @@ nav:
   - {key: translate, label: Help translate, href: /translate/}
   - {key: about, label: About, href: /about/}
 
+# Language switch in the header. A page without its own translation (front matter "alternates")
+# sends the reader to that language's home. Flags: assets/img/flags/<code>.svg.
+languages:
+  - {code: en, label: EN, name: English, home: ""}
+  - {code: ja, label: JA, name: 日本語, home: "ja/"}
+
 footer:
   generic: Brand names are used only to say which batteries these tools work with.
   disclaimer: Not affiliated with or endorsed by any tool maker.

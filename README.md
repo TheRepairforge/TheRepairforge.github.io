@@ -23,7 +23,7 @@ an earlier online build.
 | `content/*.html` | one page each: front matter (title, description, path; for a page in another language `lang` and `alternates`, the same hreflang set on both pages of the pair) + the page body |
 | `platforms/<slug>.yml` | one battery platform each, rendered by `templates/platform.html` |
 | `templates/` | page layout; contains no platform name, platform content is data |
-| `site.yml` | navigation, footer, translation review languages, `draft` switch |
+| `site.yml` | navigation, header language switch (`languages`), footer, translation review languages, `draft` switch |
 | `assets/` | stylesheet, fonts, images, icons |
 | `tools/check_site.py` | checks run before every deploy (links, anchors, SEO tags, videos, release tags) |
 | `tools/fetch_firmware.py` | copies the web flasher's firmware parts from the tools' Releases at deploy time and writes one ESP Web Tools manifest per build |

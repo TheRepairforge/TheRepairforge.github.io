@@ -36,6 +36,9 @@
     <nav class="nav" aria-label="Main">
 {% for item in nav %}      <a href="{{ item.href }}"{% if item.key == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
 {% endfor %}    </nav>
+    <nav class="lang-switch" aria-label="Language">
+{% for l in site.languages %}      <a href="/{{ (page.alternates or {}).get(l.code, l.home) }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.code == (page.lang or 'en') %} aria-current="true"{% endif %} title="{{ l.name }}" aria-label="{{ l.label }}, {{ l.name }}"><img src="/assets/img/flags/{{ l.code }}.svg" alt="" width="21" height="14">{{ l.label }}</a>
+{% endfor %}    </nav>
   </div>
 </header>
 
