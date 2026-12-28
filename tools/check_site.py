@@ -156,6 +156,13 @@ def check_online(P, owner):
                 problems.append(f'{repo}/{path}: HTTP {e.code}'); cache[key] = set()
         if frag not in cache[key]:
             problems.append(f'anchor gone: {repo}/{path}#{frag}')
+    # A file linked at "latest" must be attached again to every Release (the build guide PDFs).
+    files = {u for s in P.values() for u in re.findall(rf'href="(https://github\.com/{owner}/[\w.-]+/releases/(?:latest/)?download/[^"]+)"', s)}
+    for u in sorted(files):
+        try:
+            urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'check_site'}, method='HEAD'), timeout=30).close()
+        except urllib.error.HTTPError as e:
+            problems.append(f'release file gone: {u} (HTTP {e.code})')
     vids = set()
     for s in P.values():
         vids |= set(re.findall(r'youtu\.be/([\w-]{11})', s))
@@ -173,7 +180,7 @@ def check_online(P, owner):
                 problems.append(f'{p["slug"]}: {repo} {tag} is a draft or prerelease')
         except urllib.error.HTTPError as e:
             problems.append(f'{p["slug"]}: {repo} {tag} is not a public Release (HTTP {e.code})')
-    print(f'online: {len(links)} README anchors, {len(vids)} videos checked')
+    print(f'online: {len(links)} README anchors, {len(files)} release files, {len(vids)} videos checked')
 
 
 def main():

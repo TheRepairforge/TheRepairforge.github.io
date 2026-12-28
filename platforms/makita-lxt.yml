@@ -17,9 +17,6 @@ description: Makita LXT battery flashing red and green on the charger? A reset t
 hero:
   h1: 'Makita LXT battery reset tool and tester: read it, check it, unlock it.'
   lead: Charger flashing red and green? See what the battery remembers, whether it can be saved, and what the unlock fixes.
-  cta:
-    label: Build a PocketOBI
-    href: /guides/#build
   media: |-
     <figure><img class="screen" src="/assets/img/screens/po-repair-lock.png" alt="PocketOBI repair wizard on an LXT battery with a false lockout" width="640" height="480" loading="lazy"></figure>
 sections:
@@ -38,6 +35,7 @@ sections:
             </ul>
             <p class="muted">It also shows a Condition figure: our own estimate from the charge count, labelled as such. It is not Makita's internal state-of-health number, and it doesn't pretend to be.</p>
             <p>All of it ends in <a href="/diagnose-repair/#verdict">one verdict</a>, the same on the device, in the repair wizard and in PackScope.</p>
+            <p class="muted">Validated on real BL18xx (18&nbsp;V LXT) batteries. 14.4&nbsp;V batteries are read only: the tool never writes to them. Some older batteries can be read but not unlocked, and the screen then says NOT SUPPORTED.</p>
             <p><a href="https://youtu.be/8Qe2dTXrJ8g?t=91">The numbers nobody shows you</a> and <a href="https://youtu.be/8Qe2dTXrJ8g?t=128">the tool, screen by screen</a>, on video.</p>
           </div>
           <div class="screen-set"><figure><img class="screen" src="/assets/img/screens/po-battery-overview.png" alt="PocketOBI overview page for a Makita LXT battery: pack voltage and the five cell voltages" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-health.png" alt="PocketOBI health page for a Makita LXT battery: condition estimate, wear counters, temperatures" width="640" height="480" loading="lazy"></figure><figure><img class="screen" src="/assets/img/screens/po-battery-identity.png" alt="PocketOBI identity page for a Makita LXT battery: model, serial number, capacity, dates, charge count" width="640" height="480" loading="lazy"></figure></div><p class="note" style="margin-top:10px">Overview, Health and Identity pages. Sample battery, real firmware screens.</p>
@@ -49,7 +47,6 @@ sections:
             <p>PocketOBI talks to the battery through a Makita LXT adapter that clips onto it. Three wires: data, enable and ground. Power comes from USB, never from the battery.</p>
             <p><strong>The one trap:</strong> identify DATA and ENABLE by the ESP32 silkscreen, not by the adapter's connector numbering. Some adapters number their connector from the other end. And B+ is never connected.</p>
             <ul class="doc-links">
-              <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI#wiring"><span class="i i-out" aria-hidden="true"></span><span>Wiring, in the README</span></a> <span class="where">PocketOBI / README.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/CYD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>Wiring on a CYD</span></a> <span class="where">PocketOBI / docs / CYD_GUIDE.md</span></li>
               <li><a href="https://github.com/TheRepairforge/PocketOBI#alternative-board-es3c28p-esp32-s3"><span class="i i-out" aria-hidden="true"></span><span>Wiring on an ES3C28P</span></a> <span class="where">PocketOBI / README.md</span></li>
@@ -137,6 +134,34 @@ sections:
             </div>
           </div>
         </div>
+# The three blocks below are drawn by templates/platform.html, the same way on every platform page.
+build:
+  text: |-
+    <p>The reference build is an ESP32-C3 on the PocketOBI carrier board, with a rotary knob and a printed case. A CYD or an ES3C28P runs the same firmware with a touch screen and less soldering. The build guide takes each path step by step, from bare board to first reading, with a check after every step.</p>
+  video:
+    id: 8Qe2dTXrJ8g
+    start: 238
+    title: Your makita battery remembers everything you did to it!
+    chapters:
+    - [238, The parts list]
+    - [348, Ordering the PCB]
+    - [514, Building it]
+    - [708, Flashing the firmware]
+    - [757, 'Wiring, inserts and final assembly']
+    - [1037, First power up]
+  pdf: PocketOBI-Makita-Build-Guide.pdf
+  order:
+  - {label: 'The carrier board, ready to order', where: PCBWay, href: 'https://www.pcbway.com/project/shareproject/PocketOBI_Makita_18V_LXT_battery_diagnostic_tool_ESP32_C3_carrier_PCB_d090f32a.html'}
+  - {label: Case for the carrier board, where: Printables, href: 'https://www.printables.com/model/1833871-pocketobi-makita-18v-lxt-battery-diagnostic-tool-c'}
+  - {label: 'No printer? The carrier case, printed for you', where: PCBWay, href: 'https://www.pcbway.com/project/shareproject/PocketOBI_enclosure_3D_printed_case_for_the_Makita_18V_LXT_battery_diagnostic_cb6f891f.html'}
+flash:
+  href: /pocketobi/#flash
+  source: '#build--flash'
+troubleshooting:
+  text: |-
+    <p>"No battery found" or a communication error: the troubleshooting guide goes through it with a multimeter, one measurement at a time.</p>
+  links:
+  - {label: "Won't read a pack", where: PocketOBI / TROUBLESHOOTING.md, href: 'https://github.com/TheRepairforge/PocketOBI/blob/main/TROUBLESHOOTING.md'}
 credits:
 - |-
   PocketOBI speaks the Makita protocol documented by <a href="https://github.com/mnh-jansson/open-battery-information">Open Battery Information</a> (Martin Jansson, MIT), with the rosvall LXT protocol documentation and the obi-esp32 port by appositeit as references.

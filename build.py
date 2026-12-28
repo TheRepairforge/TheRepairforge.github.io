@@ -30,7 +30,13 @@ def load_front(path):
 def markup_html_fields(p):
     """Platform entries carry HTML fragments: mark them safe, keep plain text escaped."""
     p['hero']['media'] = Markup(p['hero'].get('media', ''))
-    p['sections'] = {k: Markup(v) for k, v in (p.get('sections') or {}).items()}
+    missing = [k for k in ('build', 'flash', 'troubleshooting') if not p.get(k)]
+    missing += [k for k in ('read', 'wiring', 'unlock', 'hardware', 'videos') if not (p.get('sections') or {}).get(k)]
+    if missing:
+        sys.exit(f'{p["slug"]}: missing {", ".join(missing)}: every platform page has the same sections')
+    p['sections'] = {k: Markup(v) for k, v in p['sections'].items()}
+    for k in ('build', 'troubleshooting'):
+        p[k]['text'] = Markup(p[k]['text'])
     p['credits'] = [Markup(c) for c in p.get('credits', [])]
     return p
 

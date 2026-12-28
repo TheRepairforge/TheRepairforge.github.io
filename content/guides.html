@@ -1,7 +1,7 @@
 ---
 title: "Build a tool to unlock Makita batteries: guides"
 title_suffix: true
-description: "Step by step: build PocketOBI, flash it from your browser, read your first Makita battery, clear a false lockout. Each guide pairs the video with the docs."
+description: "Build PocketOBI, flash it from your browser, read your first Makita or HiKOKI battery, clear a false lockout. Each guide pairs the video with the docs."
 path: "guides/"
 nav: guides
 ---
@@ -10,9 +10,10 @@ nav: guides
       <h1>Guides</h1>
       <p class="lead">From a bag of parts to a saved battery. Each guide shows the video, then opens the documentation where it lives, on GitHub.</p>
       <ul class="guide-index">
-        <li><a href="#build">Build a PocketOBI</a></li>
+        <li><a href="#build">Build a PocketOBI (Makita)</a></li>
         <li><a href="#build-cyd">Build it on a CYD</a></li>
         <li><a href="#build-es3c28p">Build it on an ES3C28P</a></li>
+        <li><a href="#build-bsl">Build a PocketOBI-BSL (HiKOKI)</a></li>
         <li><a href="#flash">Put the firmware on it</a></li>
         <li><a href="#packscope">Read batteries on your PC</a></li>
         <li><a href="#your-battery">Steps for your battery</a></li>
@@ -40,13 +41,13 @@ nav: guides
         </ol>
       </div>
       <div class="body">
-        <h2>Build a PocketOBI</h2>
+        <h2>Build a PocketOBI for Makita LXT</h2>
         <p>The reference build: an ESP32-C3 SuperMini on the PocketOBI carrier board, a 2.4" screen with a rotary encoder, and a Makita LXT adapter. The build guide takes it step by step, from bare board to first reading, with a check after every step.</p>
         <p class="need"><b>You need:</b> the carrier PCB (Gerbers are ready to upload), the parts on the list, an LXT adapter, a soldering iron and a USB-C cable.</p>
         <p><strong>The one trap:</strong> identify DATA and ENABLE by the ESP32 silkscreen, not by the adapter's connector numbering. B+ is never connected.</p>
         <ul class="doc-links">
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI / docs / BUILD_GUIDE.md</span></li>
-          <li><a href="https://github.com/TheRepairforge/PocketOBI/releases/download/v2.10.3/PocketOBI-Makita-Build-Guide.pdf"><span class="i i-out" aria-hidden="true"></span><span>The build guide, as a PDF to print</span></a> <span class="where">PocketOBI / Releases</span></li>
+          <li><a href="https://github.com/TheRepairforge/PocketOBI/releases/latest/download/PocketOBI-Makita-Build-Guide.pdf"><span class="i i-out" aria-hidden="true"></span><span>The build guide, as a PDF to print</span></a> <span class="where">PocketOBI / Releases</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/hardware/README.md"><span class="i i-out" aria-hidden="true"></span><span>Order the PCB</span></a> <span class="where">PocketOBI / hardware / README.md</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI#parts"><span class="i i-out" aria-hidden="true"></span><span>Parts list, with shop links</span></a> <span class="where">PocketOBI / README.md</span></li>
           <li><a href="/makita-lxt/#wiring"><span class="i i-right" aria-hidden="true"></span><span>Wire the Makita LXT adapter</span></a></li>
@@ -93,6 +94,36 @@ nav: guides
       </div>
     </article>
 
+    <article class="guide" id="build-bsl">
+      <div>
+        <a class="video" href="https://youtu.be/fMwiSUdIvqA">
+          <span class="thumb"><img src="/assets/img/yt-fMwiSUdIvqA.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">Locked HiKOKI battery? Build the tool that reads it and can unlock it!</span>
+          <span class="what">Both versions, from parts to flashing.</span>
+        </a>
+        <ol class="chapters">
+          <li><a href="https://youtu.be/fMwiSUdIvqA?t=120"><span class="ts">02:00</span>Rotary knob version: parts</a></li>
+          <li><a href="https://youtu.be/fMwiSUdIvqA?t=431"><span class="ts">07:11</span>Rotary knob version: build</a></li>
+          <li><a href="https://youtu.be/fMwiSUdIvqA?t=915"><span class="ts">15:15</span>Touchscreen (CYD) version: parts</a></li>
+          <li><a href="https://youtu.be/fMwiSUdIvqA?t=1055"><span class="ts">17:35</span>Touchscreen (CYD) version: build</a></li>
+        </ol>
+      </div>
+      <div class="body">
+        <h2>Build a PocketOBI-BSL for HiKOKI MultiVolt</h2>
+        <p>The HiKOKI reader: the same ESP32-C3 and screen on the carrier board in its HiKOKI population, a converted Makita PocketOBI v1 board, or a CYD. It has its own firmware and its own wiring.</p>
+        <p class="need"><b>You need:</b> the carrier PCB or a CYD, the parts on the list, a soldering iron and a USB cable that carries data.</p>
+        <p><strong>The one trap:</strong> the listening line needs a 4.7&nbsp;k&Omega; pull-up, not the 470&nbsp;&Omega; of the Makita build. The battery's power terminals are never connected.</p>
+        <ul class="doc-links">
+          <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/docs/BUILD_GUIDE.md"><span class="i i-out" aria-hidden="true"></span><span>The build guide, step by step</span></a> <span class="where">PocketOBI-BSL / docs / BUILD_GUIDE.md</span></li>
+          <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL/releases/latest/download/PocketOBI-BSL-build-guide.pdf"><span class="i i-out" aria-hidden="true"></span><span>The build guide, as a PDF to print</span></a> <span class="where">PocketOBI-BSL / Releases</span></li>
+          <li><a href="https://github.com/TheRepairforge/PocketOBI-BSL#parts"><span class="i i-out" aria-hidden="true"></span><span>Parts list, with shop links</span></a> <span class="where">PocketOBI-BSL / README.md</span></li>
+          <li><a href="/hikoki-bsl/#build"><span class="i i-right" aria-hidden="true"></span><span>Order the boards, print the cases</span></a></li>
+          <li><a href="/hikoki-bsl/#wiring"><span class="i i-right" aria-hidden="true"></span><span>Wire the HiKOKI adapter</span></a></li>
+        </ul>
+        <p class="next">Next: <a href="#flash">Put the firmware on it</a></p>
+      </div>
+    </article>
+
     <article class="guide" id="flash">
       <a class="video" href="https://youtu.be/8Qe2dTXrJ8g?t=708">
         <span class="thumb"><img src="/assets/img/yt-8Qe2dTXrJ8g.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
@@ -104,7 +135,8 @@ nav: guides
         <p>The fastest way is from this site: plug the board in, pick it, click Install. No toolchain to set up.</p>
         <p class="need"><b>You need:</b> Chrome or Edge on a computer, and a USB cable that carries data (not a charge-only one).</p>
         <ul class="doc-links">
-          <li><a href="/pocketobi/#flash"><span class="i i-right" aria-hidden="true"></span><span>Flash it from your browser</span></a></li>
+          <li><a href="/pocketobi/#flash"><span class="i i-right" aria-hidden="true"></span><span>Flash PocketOBI (Makita) from your browser</span></a></li>
+          <li><a href="/pocketobi/#flash-bsl"><span class="i i-right" aria-hidden="true"></span><span>Flash PocketOBI-BSL (HiKOKI) from your browser</span></a></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI#build--flash"><span class="i i-out" aria-hidden="true"></span><span>Build from source with PlatformIO or the Arduino IDE</span></a> <span class="where">PocketOBI / README.md</span></li>
         </ul>
         <p class="next">Next: <a href="#packscope">Read batteries on your PC</a></p>
@@ -137,6 +169,7 @@ nav: guides
         <p>Reading, wiring and repairing depend on the battery platform. Each platform has its own page with these steps.</p>
         <h3 style="margin-top:24px">Makita LXT 18&nbsp;V</h3>
         <ul class="doc-links">
+          <li><a href="/makita-lxt/#build"><span class="i i-right" aria-hidden="true"></span><span>Build the reader</span></a></li>
           <li><a href="/makita-lxt/#read"><span class="i i-right" aria-hidden="true"></span><span>What it reads</span></a></li>
           <li><a href="/makita-lxt/#wiring"><span class="i i-right" aria-hidden="true"></span><span>Wire the adapter</span></a></li>
           <li><a href="/makita-lxt/#unlock"><span class="i i-right" aria-hidden="true"></span><span>Clear a false lockout</span></a></li>
@@ -144,6 +177,7 @@ nav: guides
         </ul>
         <h3 style="margin-top:24px">HiKOKI MultiVolt (BSL)</h3>
         <ul class="doc-links">
+          <li><a href="/hikoki-bsl/#build"><span class="i i-right" aria-hidden="true"></span><span>Build the reader</span></a></li>
           <li><a href="/hikoki-bsl/#read"><span class="i i-right" aria-hidden="true"></span><span>What it reads</span></a></li>
           <li><a href="/hikoki-bsl/#wiring"><span class="i i-right" aria-hidden="true"></span><span>Wire the adapter</span></a></li>
           <li><a href="/hikoki-bsl/#unlock"><span class="i i-right" aria-hidden="true"></span><span>Reset a lockout</span></a></li>
@@ -160,6 +194,7 @@ nav: guides
         <ul class="doc-links">
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/TROUBLESHOOTING.md"><span class="i i-out" aria-hidden="true"></span><span>Won't read a pack</span></a> <span class="where">PocketOBI / TROUBLESHOOTING.md</span></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/blob/main/TROUBLESHOOTING.md#bridge-mode-wont-connect-pc-app--packscope"><span class="i i-out" aria-hidden="true"></span><span>Bridge mode won't connect</span></a> <span class="where">PocketOBI / TROUBLESHOOTING.md</span></li>
+          <li><a href="/hikoki-bsl/#troubleshooting"><span class="i i-right" aria-hidden="true"></span><span>A HiKOKI battery does not answer</span></a></li>
           <li><a href="https://github.com/TheRepairforge/PocketOBI/issues/new/choose"><span class="i i-out" aria-hidden="true"></span><span>Still stuck? Open an issue</span></a></li>
         </ul>
       </div>

@@ -1,24 +1,73 @@
 {#- One battery platform (D40). No platform name in this file: everything comes from
-    platforms/<slug>.yml. The section ids are the frozen anchors (D40 point 7). -#}
+    platforms/<slug>.yml. The section ids are the frozen anchors (D40 point 7).
+    Every platform page has the same sections in the same order. Build, flash and troubleshooting are
+    drawn here from data, so two pages cannot drift apart; build.py refuses an entry that misses one. -#}
 {% extends "base.html" %}
+{% macro doc(href, label, where) %}          <li><a href="{{ href }}"><span class="i i-out" aria-hidden="true"></span><span>{{ label }}</span></a>{% if where %} <span class="where">{{ where }}</span>{% endif %}</li>
+{% endmacro %}
+{% macro section(sid) %}{% if p.sections[sid] %}
+  <section class="section" id="{{ sid }}">
+    {{ p.sections[sid] }}
+  </section>
+{% endif %}{% endmacro %}
 {% block main %}
   <section class="hero">
     <div class="wrap">
       <div>
         <h1>{{ p.hero.h1 }}</h1>
         <p class="lead">{{ p.hero.lead }}</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="{{ p.hero.cta.href }}">{{ p.hero.cta.label }} <span class="i i-right" aria-hidden="true"></span></a>
+        <div class="actions btn-row">
+          <a class="btn btn-primary" href="#build">Build a {{ p.line.repo }} <span class="i i-right" aria-hidden="true"></span></a>
+          <a class="btn btn-plain" href="#flash">Flash the firmware</a>
         </div>
       </div>
       {{ p.hero.media }}
     </div>
   </section>
-{% for sid in ['read', 'wiring', 'unlock', 'hardware', 'videos'] %}{% if p.sections[sid] %}
-  <section class="section" id="{{ sid }}">
-    {{ p.sections[sid] }}
+{% for sid in ['read', 'unlock', 'hardware'] %}{{ section(sid) }}{% endfor %}
+{% set repo = 'https://github.com/' ~ site.github_owner ~ '/' ~ p.line.repo %}
+  <section class="section" id="build">
+    <div class="wrap split">
+      <div>
+        <a class="video" href="https://youtu.be/{{ p.build.video.id }}{% if p.build.video.start %}?t={{ p.build.video.start }}{% endif %}">
+          <span class="thumb"><img src="/assets/img/yt-{{ p.build.video.id }}.jpg" alt="" width="960" height="540" loading="lazy"><span class="play"><span class="i i-play" aria-hidden="true"></span></span></span>
+          <span class="title">{{ p.build.video.title }}</span>
+        </a>
+        <ol class="chapters">
+{% for t, label in p.build.video.chapters %}          <li><a href="https://youtu.be/{{ p.build.video.id }}?t={{ t }}"><span class="ts">{{ '%02d:%02d' % (t // 60, t % 60) }}</span>{{ label }}</a></li>
+{% endfor %}        </ol>
+      </div>
+      <div>
+        <h2>Build one</h2>
+        {{ p.build.text }}
+        <ul class="doc-links">
+{{ doc(repo ~ '/blob/main/docs/BUILD_GUIDE.md', 'The build guide, step by step', p.line.repo ~ ' / docs / BUILD_GUIDE.md') }}{{ doc(repo ~ '/releases/latest/download/' ~ p.build.pdf, 'The build guide, as a PDF to print', p.line.repo ~ ' / Releases') }}{{ doc(repo ~ '#parts', 'Parts list, with shop links', p.line.repo ~ ' / README.md') }}{% for d in p.build.order %}{{ doc(d.href, d.label, d.where) }}{% endfor %}        </ul>
+      </div>
+    </div>
   </section>
-{% endif %}{% endfor %}
+{{ section('wiring') }}
+  <section class="section" id="flash">
+    <div class="wrap">
+      <h2>Flash the firmware</h2>
+      <p>From the browser, nothing to install: plug the board in over USB, find your board and click Install. It takes Chrome or Edge on a computer. Unplug the battery first.</p>
+      <p>Two versions: <strong>Standard</strong> for the European languages, <strong>Asia</strong> for Japanese, Korean, Vietnamese or Chinese. English is in both.</p>
+      <div class="actions btn-row">
+        <a class="btn btn-primary" href="{{ p.flash.href }}">Flash {{ p.line.repo }} <span class="i i-right" aria-hidden="true"></span></a>
+      </div>
+      <ul class="doc-links">
+{{ doc(repo ~ '/releases/latest', 'Download the firmware files', p.line.repo ~ ' / Releases') }}{{ doc(repo ~ p.flash.source, 'Build it from source', p.line.repo ~ ' / README.md') }}      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="troubleshooting">
+    <div class="wrap">
+      <h2>If it does not read your battery</h2>
+      {{ p.troubleshooting.text }}
+      <ul class="doc-links">
+{{ doc(repo ~ '/blob/main/docs/BUILD_GUIDE.md#12-troubleshooting', 'Troubleshooting, in the build guide', p.line.repo ~ ' / docs / BUILD_GUIDE.md') }}{% for d in p.troubleshooting.links or [] %}{{ doc(d.href, d.label, d.where) }}{% endfor %}{{ doc(repo ~ '/issues/new/choose', 'Still stuck? Open an issue', '') }}      </ul>
+    </div>
+  </section>
+{{ section('videos') }}
   <section class="section tight">
     <div class="wrap">
       <h2 style="font-size:1.3rem">Credits for this platform</h2>

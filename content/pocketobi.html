@@ -102,7 +102,6 @@ jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication
           <div class="fg-none">No Asia build</div>
         </div>
         <p class="note fg-nobrowser" hidden>This browser can't flash a board: use Chrome or Edge on a computer, on the https page.</p>
-        <script>if (!("serial" in navigator) || !window.isSecureContext) document.querySelector(".fg-nobrowser").hidden = false;</script>
         <script type="module" src="/vendor/esp-web-tools/install-button.js"></script>
         <p class="note">Works in Chrome and Edge on a computer. Anywhere else, download the firmware from the <a href="https://github.com/TheRepairforge/PocketOBI/releases/latest">latest release</a> and flash it with esptool, or <a href="https://github.com/TheRepairforge/PocketOBI#build--flash">build it from source</a>.</p>
         <p class="note">Firmware licensed <a href="https://github.com/TheRepairforge/PocketOBI/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>. <a href="https://github.com/TheRepairforge/PocketOBI/blob/main/THIRD-PARTY.md">Third-party components</a>.</p>
@@ -111,23 +110,20 @@ jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication
       <h3 style="margin-top:44px" id="flash-bsl">HiKOKI MultiVolt: PocketOBI-BSL</h3>
       <p>A separate firmware for HiKOKI MultiVolt batteries, on the ESP32-C3 or the CYD. The board is wired differently: see <a href="/hikoki-bsl/#wiring">the HiKOKI adapter</a> before you flash.</p>
       <div class="flasher">
-        <div class="btn-row">
-          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/esp32-c3/manifest.json">
-            <button slot="activate" class="btn btn-primary">Install PocketOBI-BSL on ESP32-C3</button>
-            <span slot="unsupported" class="note">This browser can't flash a board: use Chrome or Edge on a computer.</span>
-            <span slot="not-allowed" class="note">Flashing needs a secure (https) page.</span>
-          </esp-web-install-button>
-          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd/manifest.json">
-            <button slot="activate" class="btn btn-plain">Install PocketOBI-BSL on CYD</button>
-            <span slot="unsupported"></span>
-            <span slot="not-allowed"></span>
-          </esp-web-install-button>
+        <div class="flash-grid">
+          <div class="fg-corner">Your board</div>
+          <div class="fg-head">Standard<span>English, Français, Deutsch, Español, Polski, Русский, Български</span></div>
+          <div class="fg-head">Asia<span>English, 日本語, 한국어, Tiếng Việt, 中文</span></div>
+
+          <div class="fg-board">ESP32-C3</div>
+          <div><esp-web-install-button manifest="/firmware/PocketOBI-BSL/esp32-c3/manifest.json"><button slot="activate" class="btn btn-primary">Install standard</button><span slot="unsupported"></span><span slot="not-allowed"></span></esp-web-install-button></div>
+          <div><esp-web-install-button manifest="/firmware/PocketOBI-BSL/esp32-c3-asia/manifest.json"><button slot="activate" class="btn btn-primary">Install Asia</button><span slot="unsupported"></span><span slot="not-allowed"></span></esp-web-install-button></div>
+
+          <div class="fg-board">CYD</div>
+          <div><esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd/manifest.json"><button slot="activate" class="btn btn-primary">Install standard</button><span slot="unsupported"></span><span slot="not-allowed"></span></esp-web-install-button></div>
+          <div><esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-asia/manifest.json"><button slot="activate" class="btn btn-primary">Install Asia</button><span slot="unsupported"></span><span slot="not-allowed"></span></esp-web-install-button></div>
         </div>
-        <p class="note">Asia firmware, English with Japanese, Korean, Chinese and Vietnamese (日本語, 한국어, 简体中文, 繁體中文, Tiếng Việt):
-          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/esp32-c3-asia/manifest.json"><button slot="activate" class="link-btn">ESP32-C3</button><span slot="unsupported">ESP32-C3</span><span slot="not-allowed">ESP32-C3</span></esp-web-install-button>
-          <span class="muted">or</span>
-          <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-asia/manifest.json"><button slot="activate" class="link-btn">CYD</button><span slot="unsupported">CYD</span><span slot="not-allowed">CYD</span></esp-web-install-button>.
-          The other builds carry English, French, German, Spanish, Polish, Russian and Bulgarian.</p>
+        <p class="note fg-nobrowser" hidden>This browser can't flash a board: use Chrome or Edge on a computer, on the https page.</p>
         <p class="note">CYD with a mirrored image (text reads right to left, the title bar looks olive green)? That board has an ILI9341 screen: install
           <esp-web-install-button manifest="/firmware/PocketOBI-BSL/cyd-ili9341/manifest.json"><button slot="activate" class="link-btn">the ILI9341 build</button><span slot="unsupported">the <code>cyd-ili9341</code> file from the release</span><span slot="not-allowed">the <code>cyd-ili9341</code> file from the release</span></esp-web-install-button>
           instead (Japanese, Korean, Chinese or Vietnamese:
@@ -135,6 +131,8 @@ jsonld: "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication
           then run Settings &gt; Calibrate touch once.</p>
         <p class="note">Anywhere else, download the firmware from the <a href="https://github.com/TheRepairforge/PocketOBI-BSL/releases/latest">latest release</a> and flash it with esptool. Firmware licensed <a href="https://github.com/TheRepairforge/PocketOBI-BSL/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>.</p>
       </div>
+
+      <script>if (!("serial" in navigator) || !window.isSecureContext) document.querySelectorAll(".fg-nobrowser").forEach(function (n) { n.hidden = false; });</script>
 
       <h3 style="margin-top:44px">If it doesn't go as planned</h3>
       <ul class="reads">
